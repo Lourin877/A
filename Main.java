@@ -1,22 +1,16 @@
-
-import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
-
+import java.sql.Connection;
+import java.sql.SQLException;
 public class Main {
-
-    public static void main(String[] args) {
-
-        try {
-            UIManager.setLookAndFeel(
-                UIManager.getCrossPlatformLookAndFeelClassName()
-            );
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        SwingUtilities.invokeLater(() -> {
-            // Open your main application window here
-            System.out.println("EquipTrack Started!");
-        });
-    }
+ public static void main(String[] args) {
+ try (Connection conn =
+ DBConnection.getConnection()) {
+ System.out.println(
+ "Database Connected Successfully!"
+ );
+ } catch (SQLException e) {
+ System.out.println(
+ "Connection Failed: " + e.getMessage()
+ );
+ }
+ }
 }
